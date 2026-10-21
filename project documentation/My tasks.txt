@@ -1,0 +1,88 @@
+Your Complete Task List
+Backend (Python / FastAPI)
+
+1. Project setup — FastAPI skeleton, folder structure, Docker Compose
+2. PostgreSQL schema — all 8 tables, Alembic migrations
+3. Redis setup — session management, OTP store, rate limiting config
+4. Auth system — OTP via Twilio, JWT issue + refresh, RBAC middleware
+5. User registration + role management (traveler / agent)
+6. Checkpoint orchestration service — the core engine tying CP1 → CP2 → CP3
+7. ICD-10 compression engine — compress clinical data to shorthand, expand back
+8. Wearable simulation data generator — realistic fake vitals (separate from intern's training data)
+9. Alert system — trigger push alerts to next checkpoint when risk is AMBER/RED
+10. Firebase FCM integration — push notification delivery
+11. Case management endpoints — escalate RED cases, log to case file
+12. Admin dashboard API — daily stats, case list, status updates
+13. Audit logging — append-only log for every system action
+14. Rate limiting, input validation, structured logging (slowapi + loguru)
+15. Wire intern's 4 ML functions into the API endpoints
+16. Full API testing suite
+
+Steganography Module (Your IP — Never Shared)
+
+17. LSB steganography engine — embed encrypted payload into PNG photo
+
+18. Extraction engine — read and decode hidden payload from photo
+
+19. AES-256-GCM encryption — encrypt ICD-10 payload before embedding
+
+20. HMAC key derivation — derive AES key from traveler_id + PNR + master secret
+
+21. Photo integrity verification — SHA-256 hash tamper detection
+
+22. Payload format design — VERSION, PNR, UID, GEO, ICD, VITALS, SWAB, SIG fields
+
+23. Restrict steg endpoints — internal-only, never exposed to mobile app directly
+Frontend (React Native)
+
+24. Project setup — React Native + folder structure + navigation
+
+25. Design system — colors, fonts, components, theme
+
+26. Onboarding screens — splash, role selection
+
+27. Auth screens — phone input, OTP verify, JWT storage
+
+28. Traveler: Home dashboard — health status card, journey progress
+
+29. Traveler: Health selfie screen — camera capture, triggers steg on backend
+
+30. Traveler: Health passport screen — show encrypted photo + decoded summary
+
+31. Traveler: Journey timeline — 3-checkpoint visual + health trend chart
+
+32. Traveler: Wearable sync screen — live simulated vitals display
+
+33. Traveler: Notifications screen
+
+34. Agent: Dashboard — traveler queue, daily stats
+
+35. Agent: QR scanner screen — scan traveler, initiate session
+
+36. Agent: Health entry form — temperature, weight, symptom checklist
+
+37. Agent: Risk display screen — GREEN / AMBER / RED with SHAP reasons
+
+38. Agent: Case escalation screen — RED case handling
+Security & Infrastructure
+
+39. Environment variables + secrets management
+
+40. Docker Compose — wire all services (FastAPI, PostgreSQL, Redis, Celery)
+
+41. Blockchain simulation layer — chained SHA-256 hashes in audit log
+
+42. HTTPS enforcement + TLS config
+Demo & Delivery
+
+43. Seed 4 demo scenarios into database
+
+44. End-to-end test of full flow — all 3 checkpoints, all 4 scenarios
+
+45. APK build — signed Android APK
+
+46. Demo video — storyboard, screen recording, narration, editing
+
+47. Professor presentation — slides or live demo walkthrough
+
+That's 47 tasks on you, 

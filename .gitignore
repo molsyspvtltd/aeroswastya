@@ -1,0 +1,74 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.sample
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# Logs and runtime data
+*.log
+logs/
+tmp/
+temp/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Build outputs
+dist/
+build/
+coverage/
+
+# React Native / Android
+mobile/.bundle/
+mobile/android/.gradle/
+mobile/android/.cxx/
+mobile/android/app/build/
+mobile/android/build/
+mobile/ios/Pods/
+mobile/ios/build/
+
+# React Native / Metro
+.metro-health-check*
+.watchmanconfig.local
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local databases and backups
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.bak
+
+# Local patient data, uploads, and generated files
+uploads/
+**/data/patients/
+**/medical_docs/
+steg_photos/
+
+# Local AI and tool configuration
+.claude/settings.local.json

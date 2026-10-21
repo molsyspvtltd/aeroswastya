@@ -1,0 +1,96 @@
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: ahs_postgres
+    environment:
+      POSTGRES_USER: ahs_user
+      POSTGRES_PASSWORD: ahs_pass
+      POSTGRES_DB: aeroshield_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ahs_user -d aeroshield_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ahs_network
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: ahs_redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - ahs_network
+
+  # FastAPI Backend
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ahs_backend
+    environment:
+      - APP_ENV=production
+      - DATABASE_URL=postgresql+asyncpg://ahs_user:ahs_pass@postgres:5432/aeroshield_db
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/1
+      - CELERY_RESULT_BACKEND=redis://redis:6379/2
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./logs:/app/logs
+      - ./firebase-service-account.json:/app/firebase-service-account.json:ro
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4
+    networks:
+      - ahs_network
+    restart: unless-stopped
+
+  # Celery Worker (Background Tasks)
+  celery_worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ahs_celery_worker
+    environment:
+      - APP_ENV=production
+      - DATABASE_URL=postgresql+asyncpg://ahs_user:ahs_pass@postgres:5432/aeroshield_db
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/1
+      - CELERY_RESULT_BACKEND=redis://redis:6379/2
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+      - redis
+    command: celery -A app.celery_worker worker --loglevel=info
+    networks:
+      - ahs_network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  ahs_network:
+    driver: bridge
